@@ -25,3 +25,5 @@ jobs:
       - run: |
           python studio.py validate examples/mint-air-launch.json
           python studio.py validate examples/signature-demo.json
+          python market.py validate examples/mint-air-market.json
+          python market.py report examples/mint-air-market.json > /tmp/market-report.md
