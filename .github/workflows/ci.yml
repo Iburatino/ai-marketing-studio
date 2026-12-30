@@ -27,3 +27,6 @@ jobs:
           python studio.py validate examples/signature-demo.json
           python market.py validate examples/mint-air-market.json
           python market.py report examples/mint-air-market.json > /tmp/market-report.md
+          python ads.py discover meta 'Example HVAC' > /tmp/ad-plan.json
+          python ads.py capture meta 42 --competitor 'Example HVAC' --country US --from-json examples/synthetic-meta-response.json --observed-on 2026-12-30 --output /tmp/ad-capture.json
+          python ads.py analyze /tmp/ad-capture.json > /tmp/ad-analysis.json

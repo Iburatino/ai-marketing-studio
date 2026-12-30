@@ -17,10 +17,10 @@ For agent-driven work, open this directory in the ChatGPT desktop app/Codex or l
 
 ## Integration status
 - ChatGPT/Codex: skill definitions provided, runtime discovery not tested here.
-- Graphed: optional future adapter, not installed or authenticated. Upstream ad-spy, ai-video-editor and ai-marketing-agent use Graphed services. Review before enabling; see SOURCES.md.
+- Graphed ad intelligence: preview public Meta and Google ad-library requests, import local responses, compare competitor snapshots and analyze ad copy. A live request requires an authenticated Graphed CLI and explicit approval. See [V0.3 ad intelligence](docs/ad-intelligence.md).
 - Kling AI and Descript: manual/agent handoff briefs only; no API calls in this package. Connector availability differs by host.
 - Vercel: not deployed. Future dashboard should be a separate authenticated app.
-- No external requests, purchases, uploads, email or posting occur from the CLI.
+- The core studio, market evidence tools and default ad workflows run locally. Live ad-library requests in `ads.py` are opt-in.
 
 ## Workflow
 Research → source-backed insights → campaign brief → creative plan → user approves scope/cost → external production (optional) → QA → explicit publish approval. Keep the business brand profile separate from the cinematic preset; use either only when requested. `work/` is ignored by Git except its placeholder. Never commit credentials or private media. Update profiles only with explicit approval; keep a revision note.
