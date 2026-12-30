@@ -1,4 +1,4 @@
-# AI Marketing Studio v0.4 — QA gate and handoff preview
+# AI Marketing Studio v0.5 — local control panel
 Original independent implementation inspired by the public Graphed skill architecture; not a Graphed fork, integration or replacement for its hosted services.
 
 ## Start on Mac
@@ -11,9 +11,13 @@ python3 studio.py campaign --name mint-air-launch --goal 'Generate qualified con
 python3 studio.py video --name signature-demo --concept 'Luxury cinematic night-drive teaser' --duration 30 --format 9:16
 python3 studio.py review work/mint-air-launch.json --name mint-air-launch-review
 python3 studio.py handoff work/signature-demo.json --tool kling --name signature-demo-kling
+python3 studio_web.py --open
 ```
 
 Each command creates a local editable JSON brief in `work/`, refusing to overwrite an existing file. To review a brief: `python3 studio.py validate work/mint-air-launch.json`. This checks structure, not factual accuracy or creative quality. Example reports are drafts, not researched market findings. `campaign --brand NAME` and `video --style NAME` select any profile in `profiles/`; the defaults are `mint-air` and `night-drive`.
+
+## Local control panel (v0.5)
+`python3 studio_web.py --open` serves a step-by-step page at `http://127.0.0.1:8765/` (loopback only, no outbound requests, no pip packages). It walks through Start → Research → Campaign → Video → Handoff → QA review → Export with a drop zone, a field editor per brief kind, raw JSON, live validation, a shot timeline preview and the QA gate indicator. Dropped video or audio files are inventoried in the browser (name, size, duration) and never uploaded; dropped JSON opens as an unsaved draft. Saving writes to `work/` through the same validators as the CLI and asks before replacing an existing file. The page is a convenience over the CLI, not a deployment target; do not expose it beyond this machine.
 
 ## QA gate and handoff briefs (v0.4)
 `studio.py review PATH --name NAME` creates a review record with the studio-quality-control checklist: structure, sources and dates, service claims, audience/CTA alignment, creative continuity, rights and privacy, accessibility, and cost/owner approval. Only the structure check is filled in automatically; every other check starts as `NOT CHECKED` and a reviewer records `PASS`, `FAIL` or `N/A` with a finding. The validator refuses `publication_ready: true` unless every check is `PASS` or `N/A` and `owner_approved` is true, so a draft cannot be labeled ready by accident. See [examples/mint-air-launch-review.json](examples/mint-air-launch-review.json).
