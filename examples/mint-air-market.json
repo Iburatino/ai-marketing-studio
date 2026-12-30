@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "market-intelligence",
+  "status": "draft",
+  "approval_required": true,
+  "brand": "Mint Air",
+  "market": "Sarasota, Florida (provisional research market)",
+  "scope_limitations": "Three selected website pages, not a census or ad audit. No ad activity, spend or results verified. Mint Air's installation page indexed title refers to Southern California; page body was not readable. Confirm brand identity, geography and consultation offer before use.",
+  "evidence": [
+    {"id":"E1","company":"Armada Air Conditioning","url":"https://www.armada-air.com/about-us","observed_on":"2026-12-30","source_type":"website","observation":"The about page promotes custom HVAC design, load calculations, equipment selection and humidity control alongside installation.","limitations":"Company-authored positioning; service delivery and ad performance not independently verified.","ad_status":"not_verified"},
+    {"id":"E2","company":"Black Jack Air & Mechanical","url":"https://www.blackjackair.com/","observed_on":"2026-12-30","source_type":"website","observation":"The home page presents luxury-home HVAC and collaboration with custom-home builders from design through commissioning.","limitations":"Company-authored positioning; project claims and ad performance not independently verified.","ad_status":"not_verified"},
+    {"id":"E3","company":"Airrific","url":"https://www.airrific.com/","observed_on":"2026-12-30","source_type":"website","observation":"The home page emphasizes upfront repair pricing, replacement estimates, explanations of options and preventive maintenance.","limitations":"Company-authored positioning; offer terms and ad performance not independently verified.","ad_status":"not_verified"}
+  ],
+  "opportunities": [
+    {"idea":"Consultation-first educational checklist","status":"hypothesis","evidence_ids":["E1","E2","E3"],"rationale":"Design and advice are already common in this sample. Test whether a distinct pre-purchase checklist makes the consultation offer clearer; verify the offer first.","test":"Draft a checklist and compare it with a generic comfort-services message in owner-reviewed user interviews.","metric":"Share of interviewees who can explain the offer correctly","impact":4,"confidence":3,"effort":2},
+    {"idea":"Room-by-room comfort planning explainer","status":"hypothesis","evidence_ids":["E1","E2"],"rationale":"Competitors discuss custom systems; test a visual explanation of the decision process, without claiming exclusivity.","test":"Compare a short room-planning storyboard with a generic product showcase.","metric":"Qualified consultation intent in feedback sessions","impact":4,"confidence":2,"effort":3},
+    {"idea":"Equipment options comparison guide","status":"hypothesis","evidence_ids":["E1","E3"],"rationale":"Advice and estimates are visible on competitor pages. Test a plain-language decision guide for homeowners.","test":"Ask potential customers to assess clarity of a draft guide; avoid savings or performance promises.","metric":"Comprehension and guide usefulness scores","impact":3,"confidence":2,"effort":2}
+  ]
+}

@@ -1,4 +1,4 @@
-# AI Marketing Studio v0.1 — local starter
+# AI Marketing Studio v0.2 — market intelligence preview
 Original independent implementation inspired by the public Graphed skill architecture; not a Graphed fork, integration or replacement for its hosted services.
 
 ## Start on Mac
@@ -27,3 +27,14 @@ Research → source-backed insights → campaign brief → creative plan → use
 
 ## GitHub collaboration
 See CONTRIBUTING.md. GitHub Actions runs the local doctor, unit tests and example validation on pushes and pull requests targeting main or develop. The workflow requires no service API credentials. GitHub-hosted runner usage may be subject to account limits. Configure branch rules requiring PRs and passing CI where supported by your plan. The package is intended for a private repository initially; review profiles and licensing before public distribution.
+
+## Market intelligence (v0.2)
+Use a browser-enabled agent to collect public evidence; the CLI deliberately makes no network requests. Copy the example JSON to create a new dataset. Record dated source observations separately from hypotheses, with explicit limitations. Use HTTPS source URLs. The validator checks structure and references, not truth, URL reachability or ad activity. Active ad claims are not supported in v0.2. All scores are subjective priorities (impact × confidence / effort), not measured ROI.
+
+```sh
+python3 market.py validate examples/mint-air-market.json
+python3 market.py report examples/mint-air-market.json
+python3 market.py report examples/mint-air-market.json --output work/mint-air-market.md
+```
+
+The initial Sarasota comparison is provisional. Verify Mint Air's service area and offer before using any campaign externally. No live ad scraping, paid Graphed calls or automatic publishing is implemented. The CLI refuses to overwrite reports. See `docs/market-intelligence.md` for the workflow and field definitions.
