@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "handoff",
+  "status": "draft",
+  "tool": "kling",
+  "executed": false,
+  "source_brief": {
+    "concept": "Luxury cinematic night-drive teaser",
+    "format": "9:16",
+    "duration_seconds": 30,
+    "style": "Night Drive Signature"
+  },
+  "style_effects": [
+    "Neon purple hand-motion trails",
+    "Moody night-drive luxury atmosphere",
+    "Selective dramatic slow motion",
+    "Digital glitch and gesture transitions",
+    "Controlled zoom accents"
+  ],
+  "style_rules": [
+    "Apply effects selectively; protect faces, hands, speech clarity and continuity.",
+    "Never overwrite original footage.",
+    "Approve a short sample before batch rendering."
+  ],
+  "audio": "Preserve original audio and music unless user approves changes; confirm usage rights before publication.",
+  "items": [
+    {
+      "shot": 1,
+      "start": 0,
+      "end": 6.0,
+      "duration_seconds": 6.0,
+      "intent": "Establish atmosphere; subtle push-in",
+      "motion_prompt": "Establish atmosphere; subtle push-in",
+      "reference": null,
+      "continuity": "Opening frame",
+      "artifact_watchlist": [
+        "faces",
+        "hands",
+        "on-screen text",
+        "speech sync"
+      ]
+    },
+    {
+      "shot": 2,
+      "start": 6.0,
+      "end": 19.5,
+      "duration_seconds": 13.5,
+      "intent": "Hero gesture; selective purple trail and slow motion",
+      "motion_prompt": "Hero gesture; selective purple trail and slow motion",
+      "reference": null,
+      "continuity": "Match the closing frame and motion direction of shot 1",
+      "artifact_watchlist": [
+        "faces",
+        "hands",
+        "on-screen text",
+        "speech sync"
+      ]
+    },
+    {
+      "shot": 3,
+      "start": 19.5,
+      "end": 30,
+      "duration_seconds": 10.5,
+      "intent": "Resolve movement; clean ending or CTA",
+      "motion_prompt": "Resolve movement; clean ending or CTA",
+      "reference": null,
+      "continuity": "Match the closing frame and motion direction of shot 2",
+      "artifact_watchlist": [
+        "faces",
+        "hands",
+        "on-screen text",
+        "speech sync"
+      ]
+    }
+  ],
+  "sample_first": true,
+  "approvals": {
+    "cost": false,
+    "upload": false,
+    "scope": null
+  },
+  "approval_required": true
+}

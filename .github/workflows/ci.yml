@@ -25,6 +25,12 @@ jobs:
       - run: |
           python studio.py validate examples/mint-air-launch.json
           python studio.py validate examples/signature-demo.json
+          python studio.py validate examples/mint-air-launch-review.json
+          python studio.py validate examples/signature-demo-kling-handoff.json
+          python studio.py review examples/mint-air-launch.json --name ci-review
+          python studio.py handoff examples/signature-demo.json --tool descript --name ci-descript
+          python studio.py validate work/ci-review.json
+          python studio.py validate work/ci-descript.json
           python market.py validate examples/mint-air-market.json
           python market.py report examples/mint-air-market.json > /tmp/market-report.md
           python ads.py discover meta 'Example HVAC' > /tmp/ad-plan.json
