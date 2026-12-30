@@ -1,0 +1,14 @@
+{
+  "name": "Mint Air",
+  "website": "https://www.mintair.co/",
+  "positioning": "Premium HVAC consulting, system design and guidance",
+  "status": "draft; verify with owner and current website before external use",
+  "guardrails": [
+    "Do not imply direct installation, guaranteed savings, certifications, pricing or service areas without verification.",
+    "Use a professional, precise, premium tone.",
+    "Use consultation-focused calls to action."
+  ],
+  "revision_notes": [
+    "Initial working profile based on prior project context; not independently verified for this package."
+  ]
+}

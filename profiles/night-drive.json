@@ -1,0 +1,20 @@
+{
+  "name": "Night Drive Signature",
+  "status": "draft preset",
+  "effects": [
+    "Neon purple hand-motion trails",
+    "Moody night-drive luxury atmosphere",
+    "Selective dramatic slow motion",
+    "Digital glitch and gesture transitions",
+    "Controlled zoom accents"
+  ],
+  "audio": "Preserve original audio and music unless user approves changes; confirm usage rights before publication.",
+  "rules": [
+    "Apply effects selectively; protect faces, hands, speech clarity and continuity.",
+    "Never overwrite original footage.",
+    "Approve a short sample before batch rendering."
+  ],
+  "revision_notes": [
+    "Initial preset based on prior creative requests."
+  ]
+}

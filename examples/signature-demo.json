@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "kind": "video",
+  "status": "draft",
+  "concept": "Luxury cinematic night-drive teaser",
+  "format": "9:16",
+  "duration_seconds": 30,
+  "style": {
+    "name": "Night Drive Signature",
+    "status": "draft preset",
+    "effects": [
+      "Neon purple hand-motion trails",
+      "Moody night-drive luxury atmosphere",
+      "Selective dramatic slow motion",
+      "Digital glitch and gesture transitions",
+      "Controlled zoom accents"
+    ],
+    "audio": "Preserve original audio and music unless user approves changes; confirm usage rights before publication.",
+    "rules": [
+      "Apply effects selectively; protect faces, hands, speech clarity and continuity.",
+      "Never overwrite original footage.",
+      "Approve a short sample before batch rendering."
+    ],
+    "revision_notes": [
+      "Initial preset based on prior creative requests."
+    ]
+  },
+  "shots": [
+    {
+      "start": 0,
+      "end": 6,
+      "intent": "Establish atmosphere; subtle push-in",
+      "source": null,
+      "source_in": null,
+      "source_out": null
+    },
+    {
+      "start": 6,
+      "end": 19.5,
+      "intent": "Hero gesture; selective purple trail and slow motion",
+      "source": null,
+      "source_in": null,
+      "source_out": null
+    },
+    {
+      "start": 19.5,
+      "end": 30,
+      "intent": "Resolve movement; clean ending or CTA",
+      "source": null,
+      "source_in": null,
+      "source_out": null
+    }
+  ],
+  "approval_required": true
+}
