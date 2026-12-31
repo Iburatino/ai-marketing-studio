@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "kind": "review",
+  "status": "draft",
+  "subject": {
+    "path": "examples/mint-air-launch.json",
+    "kind": "campaign"
+  },
+  "checks": [
+    {
+      "id": "structure",
+      "label": "Brief structure passes the local validator",
+      "status": "PASS",
+      "finding": "Local validator accepted the brief. Structure only; facts and creative quality still need human review."
+    },
+    {
+      "id": "sources_and_dates",
+      "label": "Sources and access dates are recorded and verifiable",
+      "status": "NOT CHECKED",
+      "finding": null
+    },
+    {
+      "id": "service_claims",
+      "label": "No unverified service, pricing, credential or performance claims",
+      "status": "NOT CHECKED",
+      "finding": null
+    },
+    {
+      "id": "audience_cta_alignment",
+      "label": "Audience, message and CTA align with the brief goal",
+      "status": "NOT CHECKED",
+      "finding": null
+    },
+    {
+      "id": "creative_continuity",
+      "label": "Creative continuity, footage labels and timeline are consistent",
+      "status": "NOT CHECKED",
+      "finding": null
+    },
+    {
+      "id": "rights_privacy",
+      "label": "Media, music, likeness and data rights are confirmed",
+      "status": "NOT CHECKED",
+      "finding": null
+    },
+    {
+      "id": "accessibility",
+      "label": "Captions, contrast and readability reviewed",
+      "status": "NOT CHECKED",
+      "finding": null
+    },
+    {
+      "id": "cost_approval",
+      "label": "Owner approved scope, cost, uploads and publication",
+      "status": "NOT CHECKED",
+      "finding": null
+    }
+  ],
+  "defects": [],
+  "revisions": [],
+  "known_limitations": [],
+  "owner_approved": false,
+  "publication_ready": false,
+  "approval_required": true
+}
