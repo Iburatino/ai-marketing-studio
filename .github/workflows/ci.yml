@@ -22,8 +22,18 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python studio.py doctor
       - run: python -m unittest discover -s tests -v
+      - run: python -c "import studio_web; s = studio_web.make_server(port=0); s.server_close(); print('control panel binds to loopback')"
       - run: |
           python studio.py validate examples/mint-air-launch.json
           python studio.py validate examples/signature-demo.json
+          python studio.py validate examples/mint-air-launch-review.json
+          python studio.py validate examples/signature-demo-kling-handoff.json
+          python studio.py review examples/mint-air-launch.json --name ci-review
+          python studio.py handoff examples/signature-demo.json --tool descript --name ci-descript
+          python studio.py validate work/ci-review.json
+          python studio.py validate work/ci-descript.json
           python market.py validate examples/mint-air-market.json
           python market.py report examples/mint-air-market.json > /tmp/market-report.md
+          python ads.py discover meta 'Example HVAC' > /tmp/ad-plan.json
+          python ads.py capture meta 42 --competitor 'Example HVAC' --country US --from-json examples/synthetic-meta-response.json --observed-on 2026-12-30 --output /tmp/ad-capture.json
+          python ads.py analyze /tmp/ad-capture.json > /tmp/ad-analysis.json

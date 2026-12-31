@@ -13,3 +13,6 @@ Read the brand profile. Confirm target market if essential; otherwise mark it as
 3. Write testable hypotheses referencing evidence IDs. Assign subjective impact, confidence and effort integers 1–5. Include a rationale, proposed test and metric. Never present scores as measured ROI.
 4. Validate and generate a report using python3 market.py validate PATH and python3 market.py report PATH --output work/REPORT.md. Fix structural errors; review factual claims manually.
 5. Hand off draft results to the marketing agent after review. No autonomous spending, outreach, paid data retrieval or publication.
+
+## Ad-library workflow (v0.3)
+Use `python3 ads.py --help` and `docs/ad-intelligence.md`. Preview advertiser discovery or a one-page capture. Verify the selected advertiser against its public library profile. Use a saved response for local import or get explicit approval for the account, request, and cost before any live call. Analyze a snapshot for visible format, CTA and copy cues, then verify any exported v0.2 evidence against the library. Compare snapshots for the same advertiser and scope. An ID missing from a response is a sampling observation. Keep ad status and performance unverified.
