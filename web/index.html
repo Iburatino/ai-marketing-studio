@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Marketing Studio — local control panel</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--text:#e6e8ee;--muted:#8b93a7;--accent:#8b5cf6;--accent2:#a78bfa;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+a{color:var(--accent2)}button{font:inherit}code{font:13px var(--mono);color:var(--accent2)}
+header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;font-weight:600}header .tag{font-size:12px;color:var(--muted)}header .spacer{flex:1}
+#status{font-size:13px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 440px;min-height:calc(100vh - 57px)}
+nav{border-right:1px solid var(--line);padding:16px 10px;background:var(--panel)}
+nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--muted);padding:10px 12px;border-radius:8px;cursor:pointer}
+nav button .n{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none}
+nav button.active{background:#20242e;color:var(--text)}nav button.active .n{border-color:var(--accent);color:var(--accent2)}
+nav button.done .n{background:var(--ok);border-color:var(--ok);color:#06220f}
+main{padding:22px 28px;min-width:0}aside{border-left:1px solid var(--line);background:var(--panel);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;position:sticky;top:57px;height:calc(100vh - 57px);overflow-y:auto}
+section.step{display:none}section.step.active{display:block}
+h2{font-size:20px;margin:0 0 4px}.lead{color:var(--muted);margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;background:#0c0e12;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 10px;font:inherit}
+textarea{min-height:80px;resize:vertical}textarea.code,pre.code{font:12.5px/1.45 var(--mono);white-space:pre;overflow:auto}textarea.code{min-height:300px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:500}.btn.small{padding:5px 10px;font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.drop{border:2px dashed #3a4151;border-radius:12px;padding:22px;text-align:center;color:var(--muted);transition:.15s}.drop.over{border-color:var(--accent);background:#1b1630;color:var(--text)}
+.drop strong{color:var(--text)}.drop input{display:none}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted)}
+.pill.ok{border-color:var(--ok);color:var(--ok)}.pill.bad{border-color:var(--bad);color:var(--bad)}
+.msgs{font-size:13px;margin:0;padding:0;list-style:none}.msgs li{padding:6px 10px;border-radius:6px;margin-bottom:4px;background:#2a1517;color:#fca5a5}.msgs li.ok{background:#102418;color:#86efac}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
+td input,td select,td textarea{padding:5px 7px;font-size:13px}td textarea{min-height:40px}
+.files{list-style:none;padding:0;margin:0;max-height:260px;overflow:auto}.files li{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:13px}.files li:hover{background:#20242e}.files .k{color:var(--muted);font-size:12px;min-width:66px}
+.timeline{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:8px 0}.timeline div{display:grid;place-items:center;font-size:11px;color:#fff;border-right:1px solid #0f1115;overflow:hidden;white-space:nowrap;padding:0 4px}
+.md h1,.md h2,.md h3{font-size:15px;margin:14px 0 6px}.md p{margin:6px 0;font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:0}.kv dt{color:var(--muted)}.kv dd{margin:0;word-break:break-word}
+.gate{padding:12px;border-radius:8px;border:1px solid var(--line);font-size:13px;margin-top:10px}.gate.ok{border-color:var(--ok);background:#0f1f15}.gate.bad{border-color:var(--warn);background:#241a0a}
+details summary{cursor:pointer;color:var(--muted);font-size:13px}
+.checks td:first-child{width:36%}.note{font-size:12px;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#20242e;border:1px solid var(--line);padding:10px 16px;border-radius:10px;font-size:13px;display:none;z-index:10;max-width:70vw}
+footer{padding:12px 22px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media (max-width:1100px){.layout{grid-template-columns:190px minmax(0,1fr)}aside{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);position:static;height:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>AI Marketing Studio</h1><span class="tag">local control panel · v0.5 · 127.0.0.1 only · no outbound requests</span>
+  <span class="spacer"></span><span id="status">connecting…</span>
+</header>
+<div class="layout">
+<nav id="nav"></nav>
+<main>
+
+<section class="step active" data-step="0" data-title="Start">
+  <h2>1 · Start</h2>
+  <p class="lead">Check the local setup, then drop any brief, dataset, provider response or footage to begin. Nothing leaves this machine.</p>
+  <div class="card"><h3>Doctor</h3><dl class="kv" id="doctor"></dl></div>
+  <div class="card"><h3>Drop zone</h3>
+    <div class="drop" id="drop"><input type="file" id="fileInput" multiple accept=".json,video/*,audio/*">
+      <strong>Drop files here</strong> or <a href="#" id="browse">browse</a><br>
+      <span class="note">JSON briefs and datasets open in the editor. Video/audio files are inventoried in the browser only — never uploaded.</span>
+    </div>
+  </div>
+  <div class="card"><h3>Profiles — read-only; changes need owner approval and a revision note</h3><div id="profiles"></div></div>
+</section>
+
+<section class="step" data-step="1" data-title="Research">
+  <h2>2 · Research</h2>
+  <p class="lead">Validate a market-intelligence dataset and preview its report, or import a saved ad-library response for local analysis. Collection itself happens in a browser or an approved Graphed call — never from here.</p>
+  <div class="card"><h3>Market dataset</h3>
+    <p class="note">Load <code>examples/mint-air-market.json</code> or drop your own. Scores are subjective priorities, not measured ROI.</p>
+    <div class="actions"><button class="btn ghost" id="loadMarketExample">Load example dataset</button><button class="btn" id="marketReport" disabled>Preview report</button></div>
+    <div class="md" id="marketOut"></div>
+  </div>
+  <div class="card"><h3>Ad-library import (local)</h3>
+    <div class="row3">
+      <div><label>Platform</label><select id="adPlatform"><option>meta</option><option>google</option></select></div>
+      <div><label>Advertiser ID</label><input type="text" id="adAdvertiser" placeholder="42 or AR…"></div>
+      <div><label>Country (Meta only)</label><input type="text" id="adCountry" placeholder="US"></div>
+    </div>
+    <div class="row">
+      <div><label>Competitor (public name)</label><input type="text" id="adCompetitor" placeholder="Example HVAC"></div>
+      <div><label>Observed on</label><input type="date" id="adObserved"></div>
+    </div>
+    <label>Provider response JSON (drop a file or paste)</label><textarea class="code" id="adPayload" style="min-height:140px" placeholder='{"results": [...]}'></textarea>
+    <div class="actions"><button class="btn ghost" id="loadAdExample">Load synthetic example</button><button class="btn" id="adImport">Import snapshot</button><button class="btn ghost" id="adAnalyze" disabled>Analyze current snapshot</button></div>
+    <div id="adOut"></div>
+  </div>
+</section>
+
+<section class="step" data-step="2" data-title="Campaign">
+  <h2>3 · Campaign brief</h2>
+  <p class="lead">Create a structured draft, then edit the concepts and attach evidence IDs from research. Concepts stay hypotheses until tested.</p>
+  <div class="card">
+    <div class="row"><div><label>Name (file in work/)</label><input type="text" id="cName" value="mint-air-launch"></div><div><label>Brand profile</label><select id="cBrand"></select></div></div>
+    <label>Goal</label><input type="text" id="cGoal" value="Generate qualified consultation inquiries">
+    <label>Audience</label><input type="text" id="cAudience" value="Homeowners planning premium comfort upgrades">
+    <div class="actions"><button class="btn" id="cCreate">Create draft</button></div>
+  </div>
+</section>
+
+<section class="step" data-step="3" data-title="Video">
+  <h2>4 · Video plan</h2>
+  <p class="lead">Generate a three-shot template, then adjust timings and intents. Assign source clips from the footage inventory; originals are never modified.</p>
+  <div class="card">
+    <div class="row"><div><label>Name</label><input type="text" id="vName" value="signature-demo"></div><div><label>Style preset</label><select id="vStyle"></select></div></div>
+    <label>Concept</label><input type="text" id="vConcept" value="Luxury cinematic night-drive teaser">
+    <div class="row"><div><label>Duration (seconds, 3–600)</label><input type="number" id="vDuration" value="30" min="3" max="600"></div><div><label>Format</label><select id="vFormat"></select></div></div>
+    <div class="actions"><button class="btn" id="vCreate">Create draft</button></div>
+  </div>
+  <div class="card"><h3>Footage inventory (browser only)</h3><p class="note">Drop clips on the Start page. Only name, size and duration are read; files stay on disk.</p><table id="footage"><thead><tr><th>Clip</th><th>Duration</th><th>Size</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="step" data-step="4" data-title="Handoff">
+  <h2>5 · Handoff brief</h2>
+  <p class="lead">Turn a validated video plan into a Kling or Descript handoff. The record stays <code>executed: false</code> — it describes requested work and is not evidence that anything was generated.</p>
+  <div class="card">
+    <div class="row"><div><label>Video brief</label><select id="hSource"></select></div><div><label>Tool</label><select id="hTool"></select></div></div>
+    <label>Name</label><input type="text" id="hName" value="signature-demo-kling">
+    <div class="actions"><button class="btn" id="hCreate">Create handoff</button></div>
+    <p class="note">Cost and upload approvals are recorded in the <code>approvals</code> block and must come from the owner before any external step.</p>
+  </div>
+</section>
+
+<section class="step" data-step="5" data-title="QA review">
+  <h2>6 · QA review</h2>
+  <p class="lead">Create a review record for any brief. Only the structure check is automatic; record a finding for every other check. The validator refuses <code>publication_ready</code> until every check is PASS or N/A and the owner has approved.</p>
+  <div class="card">
+    <div class="row"><div><label>Brief to review</label><select id="rSource"></select></div><div><label>Name</label><input type="text" id="rName" value="mint-air-launch-review"></div></div>
+    <div class="actions"><button class="btn" id="rCreate">Create review</button></div>
+  </div>
+</section>
+
+<section class="step" data-step="6" data-title="Export">
+  <h2>7 · Export</h2>
+  <p class="lead">Everything saved lives in <code>work/</code>. Download a copy for a reviewer or external tool. Publication, uploads and spend still require explicit owner approval.</p>
+  <div class="card"><h3>Work files</h3><ul class="files" id="exportFiles"></ul></div>
+</section>
+
+</main>
+<aside>
+  <div><strong style="font-size:14px">Editor &amp; preview</strong> <span id="docKind" class="pill">no document</span></div>
+  <div id="docPath" class="note">Open a file or create a draft.</div>
+  <div id="fieldEditor"></div>
+  <details><summary>Raw JSON</summary><textarea class="code" id="raw" spellcheck="false"></textarea><div class="actions"><button class="btn ghost small" id="applyRaw">Apply raw JSON</button></div></details>
+  <div><div class="note" style="margin-bottom:4px">Validation</div><ul class="msgs" id="validation"></ul></div>
+  <div class="actions">
+    <input type="text" id="saveName" placeholder="file name" style="width:170px">
+    <button class="btn" id="save" disabled>Save to work/</button>
+    <button class="btn ghost" id="download" disabled>Download</button>
+  </div>
+  <div><div class="note" style="margin-bottom:4px">Files</div><ul class="files" id="files"></ul></div>
+</aside>
+</div>
+<footer>Drafts only. This panel checks structure, not facts or creative quality. No spending, uploads, outreach, publication or deployment happen here. Keep raw footage private; preserve originals.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') n.className = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (k === 'text') n.textContent = v; else n.setAttribute(k, v); } for (const kid of kids) n.append(kid); return n; };
+const state = { status: null, doc: null, docPath: null, validation: null, files: [], footage: [], snapshot: null, marketData: null, done: new Set() };
+const STEP_FOR_KIND = { campaign: 2, video: 3, handoff: 4, review: 5, 'market-intelligence': 1, 'ad-snapshot': 1 };
+
+async function api(route, body) {
+  const opts = { method: body ? 'POST' : 'GET', headers: {} };
+  if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  const res = await fetch(route, opts);
+  const payload = await res.json().catch(() => ({ error: 'Non-JSON response' }));
+  if (!res.ok) { const err = new Error(payload.error || res.statusText); err.status = res.status; throw err; }
+  return payload;
+}
+function toast(msg, ms = 2800) { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', ms); }
+function fail(e) { console.error(e); toast('Error: ' + e.message, 5000); }
+function fill(sel, opts, chosen) { sel.innerHTML = ''; opts.forEach(o => sel.append(el('option', { value: o, text: o || '—' }))); if (chosen !== undefined && chosen !== null) sel.value = chosen; }
+function stem(path) { return (path || '').split('/').pop().replace(/\.json$/, ''); }
+function downloadJSON(data, name) { const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }); const a = el('a', { href: URL.createObjectURL(blob), download: name + '.json' }); document.body.append(a); a.click(); a.remove(); }
+
+/* ---------- navigation ---------- */
+const steps = [...document.querySelectorAll('section.step')];
+function currentStep() { return +document.querySelector('section.step.active').dataset.step; }
+function go(i) { steps.forEach(s => s.classList.toggle('active', +s.dataset.step === i)); renderNav(); if (i === 6) renderExport(); }
+function renderNav() { const active = currentStep(); const nav = $('#nav'); nav.innerHTML = ''; steps.forEach((s, i) => nav.append(el('button', { class: (i === active ? 'active ' : '') + (state.done.has(i) ? 'done' : ''), onclick: () => go(i) }, el('span', { class: 'n', text: state.done.has(i) ? '✓' : String(i + 1) }), s.dataset.title))); }
+function markDone(i) { state.done.add(i); renderNav(); }
+
+/* ---------- status ---------- */
+async function loadStatus() {
+  state.status = await api('/api/status');
+  $('#status').textContent = `Python ${state.status.python} · ${state.status.skills.length} skills · ${state.status.profiles.length} profiles`;
+  const d = $('#doctor'); d.innerHTML = '';
+  for (const [k, v] of [['Python', state.status.python], ['Skills', state.status.skills.join(', ')], ['Profiles', state.status.profiles.join(', ')], ['Integrations', state.status.integrations]]) d.append(el('dt', { text: k }), el('dd', { text: v }));
+  fill($('#cBrand'), state.status.profiles, 'mint-air'); fill($('#vStyle'), state.status.profiles, 'night-drive'); fill($('#vFormat'), state.status.formats, '9:16'); fill($('#hTool'), state.status.handoff_tools, 'kling');
+  const profiles = await api('/api/profiles'); const p = $('#profiles'); p.innerHTML = '';
+  for (const [name, prof] of Object.entries(profiles)) p.append(el('details', {}, el('summary', { text: `${name} — ${prof.name || ''} (${prof.status || 'no status'})` }), el('pre', { class: 'code', style: 'white-space:pre-wrap', text: JSON.stringify(prof, null, 2) })));
+  markDone(0);
+}
+
+/* ---------- files ---------- */
+async function loadFiles() {
+  state.files = (await api('/api/files')).files;
+  const list = $('#files'); list.innerHTML = '';
+  for (const f of state.files) list.append(el('li', { onclick: () => openPath(f.path) }, el('span', { class: 'k', text: f.folder }), el('span', { text: f.name }), el('span', { class: 'pill ' + (f.valid === true ? 'ok' : f.valid === false ? 'bad' : ''), text: f.kind || '?' })));
+  const videos = state.files.filter(f => f.kind === 'video' && f.valid), briefs = state.files.filter(f => f.valid && ['campaign', 'video', 'handoff'].includes(f.kind));
+  const pick = rows => (rows.find(f => f.folder === 'work') || rows[0] || {}).path;
+  fill($('#hSource'), videos.map(f => f.path), pick(videos)); fill($('#rSource'), briefs.map(f => f.path), pick(briefs));
+  syncNames();
+  if (currentStep() === 6) renderExport();
+}
+async function openPath(path) {
+  try { const r = await api('/api/file?path=' + encodeURIComponent(path)); adopt(r.data, path, r.validation); go(STEP_FOR_KIND[r.data.kind] ?? currentStep()); } catch (e) { fail(e); }
+}
+function adopt(data, path, validation) {
+  if (data && data.kind === 'market-intelligence') { state.marketData = data; $('#marketReport').disabled = false; }
+  if (data && data.kind === 'ad-snapshot') { state.snapshot = data; $('#adAnalyze').disabled = false; }
+  setDoc(data, path, validation);
+}
+function renderExport() {
+  const list = $('#exportFiles'); list.innerHTML = '';
+  for (const f of state.files.filter(f => f.folder === 'work')) list.append(el('li', {}, el('span', { text: f.name }), el('span', { class: 'pill ' + (f.valid ? 'ok' : 'bad'), text: f.kind || '?' }), el('span', { class: 'note', text: f.modified }), el('span', { style: 'flex:1' }), el('button', { class: 'btn ghost small', onclick: async e => { e.stopPropagation(); try { const r = await api('/api/file?path=' + encodeURIComponent(f.path)); downloadJSON(r.data, f.name); } catch (err) { fail(err); } } }, 'Download')));
+  if (!list.children.length) list.append(el('li', { class: 'note', text: 'No files in work/ yet.' }));
+}
+
+/* ---------- document editor ---------- */
+function setDoc(data, path, validation) {
+  state.doc = data; state.docPath = path || null; state.validation = validation || null;
+  $('#docKind').textContent = (data && data.kind) || 'unknown'; $('#docPath').textContent = path || 'unsaved draft';
+  if (path) $('#saveName').value = stem(path);
+  $('#raw').value = JSON.stringify(data, null, 2);
+  renderFields(); renderValidation(); if (!validation) revalidate();
+}
+async function revalidate() { if (!state.doc) return; try { state.validation = await api('/api/validate', { data: state.doc }); } catch (e) { state.validation = { errors: [e.message] }; } renderValidation(); }
+let _t; function debounceValidate() { $('#raw').value = JSON.stringify(state.doc, null, 2); clearTimeout(_t); _t = setTimeout(revalidate, 350); }
+function renderValidation() {
+  const ul = $('#validation'); ul.innerHTML = ''; const v = state.validation; const ok = v && v.errors.length === 0;
+  if (!state.doc) { $('#save').disabled = $('#download').disabled = true; return; }
+  if (!v) ul.append(el('li', { class: 'ok', text: 'Validating…' }));
+  else if (ok) ul.append(el('li', { class: 'ok', text: 'PASS — structure only. Facts and creative quality still need human review.' }));
+  else v.errors.forEach(e => ul.append(el('li', { text: e })));
+  $('#save').disabled = !ok; $('#download').disabled = false;
+}
+$('#applyRaw').onclick = () => { try { setDoc(JSON.parse($('#raw').value), state.docPath, null); } catch (e) { fail(new Error('Raw JSON is invalid: ' + e.message)); } };
+function update(fn) { fn(state.doc); renderFields(); debounceValidate(); }
+function textField(label, get, set, multi) { const input = multi ? el('textarea') : el('input', { type: 'text' }); input.value = get() ?? ''; input.oninput = () => { set(input.value); debounceValidate(); }; return el('div', {}, el('label', { text: label }), input); }
+function lines(v) { return v.split('\n').map(s => s.trim()).filter(Boolean); }
+
+function renderFields() {
+  const box = $('#fieldEditor'); box.innerHTML = ''; const d = state.doc; if (!d || typeof d !== 'object') return;
+  const k = d.kind;
+  if (k === 'campaign') {
+    box.append(textField('Goal', () => d.goal, v => d.goal = v), textField('Audience', () => d.audience, v => d.audience = v), textField('CTA', () => d.cta, v => d.cta = v));
+    const tb = el('tbody');
+    (d.concepts || []).forEach((c, i) => { const a = el('input', { type: 'text' }); a.value = c.angle || ''; a.oninput = () => { c.angle = a.value; debounceValidate(); }; const ev = el('input', { type: 'text' }); ev.value = (c.evidence || []).join(', '); ev.oninput = () => { c.evidence = ev.value.split(',').map(s => s.trim()).filter(Boolean); debounceValidate(); }; tb.append(el('tr', {}, el('td', {}, a), el('td', {}, ev), el('td', {}, el('button', { class: 'btn ghost small', onclick: () => update(x => x.concepts.splice(i, 1)) }, '✕')))); });
+    box.append(el('label', { text: 'Concepts (hypotheses)' }), el('table', { class: 'checks' }, el('thead', {}, el('tr', {}, el('th', { text: 'Angle' }), el('th', { text: 'Evidence IDs (comma-separated)' }), el('th'))), tb), el('div', { class: 'actions' }, el('button', { class: 'btn ghost small', onclick: () => update(x => (x.concepts = x.concepts || []).push({ angle: '', evidence: [], status: 'hypothesis' })) }, '+ concept')));
+    box.append(textField('Metrics (one per line; targets, not results)', () => (d.metrics || []).join('\n'), v => d.metrics = lines(v), true));
+  } else if (k === 'video') {
+    box.append(textField('Concept', () => d.concept, v => d.concept = v));
+    const dur = el('input', { type: 'number' }); dur.value = d.duration_seconds; dur.oninput = () => { d.duration_seconds = Number(dur.value); renderTimeline(d); debounceValidate(); };
+    const fmt = el('select'); fill(fmt, state.status.formats, d.format); fmt.onchange = () => { d.format = fmt.value; debounceValidate(); };
+    box.append(el('div', { class: 'row' }, el('div', {}, el('label', { text: 'Duration (s)' }), dur), el('div', {}, el('label', { text: 'Format' }), fmt)), el('label', { text: 'Timeline preview' }), el('div', { class: 'timeline', id: 'timeline' }));
+    const tb = el('tbody');
+    (d.shots || []).forEach((s, i) => { const st = el('input', { type: 'number', step: '0.01' }); st.value = s.start; const en = el('input', { type: 'number', step: '0.01' }); en.value = s.end; const it = el('textarea'); it.value = s.intent || ''; st.oninput = () => { s.start = Number(st.value); renderTimeline(d); debounceValidate(); }; en.oninput = () => { s.end = Number(en.value); renderTimeline(d); debounceValidate(); }; it.oninput = () => { s.intent = it.value; debounceValidate(); }; const src = el('select'); fill(src, ['', ...state.footage.map(f => f.name)], s.source || ''); src.onchange = () => { s.source = src.value || null; debounceValidate(); }; tb.append(el('tr', {}, el('td', { text: String(i + 1) }), el('td', {}, st), el('td', {}, en), el('td', {}, it), el('td', {}, src))); });
+    box.append(el('table', {}, el('thead', {}, el('tr', {}, el('th', { text: '#' }), el('th', { text: 'Start' }), el('th', { text: 'End' }), el('th', { text: 'Intent' }), el('th', { text: 'Source clip' }))), tb), el('div', { class: 'actions' }, el('button', { class: 'btn ghost small', onclick: () => update(x => { const last = x.shots[x.shots.length - 1]; x.shots.push({ start: last ? last.end : 0, end: x.duration_seconds, intent: '', source: null, source_in: null, source_out: null }); }) }, '+ shot'), el('button', { class: 'btn ghost small', onclick: () => update(x => x.shots.pop()) }, '− last shot')));
+    renderTimeline(d);
+  } else if (k === 'review') {
+    box.append(el('div', { class: 'note', text: `Reviewing ${d.subject?.path || '?'} (${d.subject?.kind || '?'})` }));
+    const tb = el('tbody');
+    (d.checks || []).forEach(c => { const sel = el('select'); fill(sel, state.status.check_statuses, c.status); const f = el('textarea'); f.value = c.finding || ''; sel.onchange = () => { c.status = sel.value; gate(d); debounceValidate(); }; f.oninput = () => { c.finding = f.value || null; debounceValidate(); }; tb.append(el('tr', {}, el('td', { text: c.label }), el('td', {}, sel), el('td', {}, f))); });
+    box.append(el('table', { class: 'checks' }, el('thead', {}, el('tr', {}, el('th', { text: 'Check' }), el('th', { text: 'Status' }), el('th', { text: 'Finding' }))), tb));
+    for (const [key, label] of [['defects', 'Defects'], ['revisions', 'Revisions'], ['known_limitations', 'Known limitations']]) box.append(textField(label + ' (one per line)', () => (d[key] || []).join('\n'), v => d[key] = lines(v), true));
+    const owner = el('input', { type: 'checkbox' }); owner.checked = !!d.owner_approved; owner.onchange = () => { d.owner_approved = owner.checked; gate(d); debounceValidate(); };
+    const ready = el('input', { type: 'checkbox' }); ready.checked = !!d.publication_ready; ready.onchange = () => { d.publication_ready = ready.checked; debounceValidate(); };
+    box.append(el('label', {}, owner, ' Owner has approved (record who and when under revisions)'), el('label', {}, ready, ' Mark publication-ready (validator enforces the gate)'), el('div', { class: 'gate', id: 'gate' }));
+    gate(d);
+  } else if (k === 'handoff') {
+    box.append(el('div', { class: 'note', text: `${d.tool} handoff · ${d.source_brief?.concept || ''} · ${d.source_brief?.format} · ${d.source_brief?.duration_seconds}s · executed: ${d.executed}` }));
+    const kling = d.tool === 'kling'; const tb = el('tbody');
+    (d.items || []).forEach(it => { const main = el('textarea'); const ref = el('input', { type: 'text' }); if (kling) { main.value = it.motion_prompt || ''; main.oninput = () => { it.motion_prompt = main.value; debounceValidate(); }; ref.value = it.reference || ''; ref.oninput = () => { it.reference = ref.value || null; debounceValidate(); }; } else { main.value = (it.transcript_edits || []).join('\n'); main.oninput = () => { it.transcript_edits = lines(main.value); debounceValidate(); }; ref.value = [it.clip, it.clip_in, it.clip_out].filter(x => x != null).join(' / '); ref.oninput = () => { const [c, i, o] = ref.value.split('/').map(s => s.trim()); it.clip = c || null; it.clip_in = i || null; it.clip_out = o || null; debounceValidate(); }; } tb.append(el('tr', {}, el('td', { text: String(it.shot) }), el('td', { text: `${it.start}–${it.end}s` }), el('td', {}, main), el('td', {}, ref))); });
+    box.append(el('table', {}, el('thead', {}, el('tr', {}, el('th', { text: '#' }), el('th', { text: 'Time' }), el('th', { text: kling ? 'Motion prompt' : 'Transcript edits (one per line)' }), el('th', { text: kling ? 'Reference' : 'Clip / in / out' }))), tb));
+    const ap = d.approvals || (d.approvals = { cost: false, upload: false, scope: null });
+    const cost = el('input', { type: 'checkbox' }); cost.checked = !!ap.cost; cost.onchange = () => { ap.cost = cost.checked; debounceValidate(); };
+    const up = el('input', { type: 'checkbox' }); up.checked = !!ap.upload; up.onchange = () => { ap.upload = up.checked; debounceValidate(); };
+    box.append(el('label', {}, cost, ' Owner approved cost'), el('label', {}, up, ' Owner approved upload of listed clips'), textField('Approved scope (who / what / when)', () => ap.scope, v => ap.scope = v || null));
+  } else if (k === 'market-intelligence') {
+    box.append(el('div', { class: 'note', text: `${(d.evidence || []).length} evidence rows · ${(d.opportunities || []).length} hypotheses. Edit via Raw JSON, then Preview report on the Research step.` }));
+  } else if (k === 'ad-snapshot') {
+    box.append(el('div', { class: 'note', text: `${d.platform} · ${d.competitor} · ${(d.ads || []).length} ads observed ${d.observed_on} · ${d.collection}` }));
+  } else {
+    box.append(el('div', { class: 'note', text: 'Unknown kind — edit via Raw JSON.' }));
+  }
+}
+function renderTimeline(d) { const tl = $('#timeline'); if (!tl) return; tl.innerHTML = ''; const total = Number(d.duration_seconds) || 1; const colors = ['#6d28d9', '#7c3aed', '#8b5cf6', '#a78bfa', '#c4b5fd']; (d.shots || []).forEach((s, i) => { const len = Number(s.end) - Number(s.start); tl.append(el('div', { style: `width:${Math.max(0, len / total * 100)}%;background:${colors[i % colors.length]}`, title: s.intent || '', text: `${i + 1} · ${len.toFixed(1)}s` })); }); }
+function gate(d) { const g = $('#gate'); if (!g) return; const blockers = (d.checks || []).filter(c => !['PASS', 'N/A'].includes(c.status)).map(c => c.label); if (!d.owner_approved) blockers.push('owner approval'); g.className = 'gate ' + (blockers.length ? 'bad' : 'ok'); g.textContent = blockers.length ? 'Not publication-ready. Outstanding: ' + blockers.join('; ') : 'All applicable checks pass and the owner approved — the gate allows publication_ready.'; }
+
+/* ---------- save / download ---------- */
+$('#save').onclick = async () => {
+  const name = $('#saveName').value.trim(); if (!name) return toast('Enter a file name.');
+  const attempt = async overwrite => { const r = await api('/api/save', { name, data: state.doc, overwrite }); toast((overwrite ? 'Replaced ' : 'Saved ') + r.path); state.docPath = r.path; $('#docPath').textContent = r.path; markDone(STEP_FOR_KIND[state.doc.kind] ?? 0); await loadFiles(); };
+  try { await attempt(false); }
+  catch (e) { if (e.status === 409 && confirm(`work/${name}.json exists. Overwrite it with this version?`)) { try { await attempt(true); } catch (e2) { fail(e2); } } else fail(e); }
+};
+$('#download').onclick = () => downloadJSON(state.doc, $('#saveName').value.trim() || 'draft');
+
+/* ---------- step actions ---------- */
+function syncNames() { if ($('#hSource').value) $('#hName').value = stem($('#hSource').value) + '-' + $('#hTool').value; if ($('#rSource').value) $('#rName').value = stem($('#rSource').value) + '-review'; }
+$('#hTool').onchange = $('#hSource').onchange = $('#rSource').onchange = syncNames;
+$('#cCreate').onclick = async () => { try { const r = await api('/api/campaign', { goal: $('#cGoal').value, audience: $('#cAudience').value, brand: $('#cBrand').value }); setDoc(r.data, null, r.validation); $('#saveName').value = $('#cName').value; toast('Campaign draft created — edit, then save.'); } catch (e) { fail(e); } };
+$('#vCreate').onclick = async () => { try { const r = await api('/api/video', { concept: $('#vConcept').value, duration: Number($('#vDuration').value), format: $('#vFormat').value, style: $('#vStyle').value }); setDoc(r.data, null, r.validation); $('#saveName').value = $('#vName').value; toast('Video draft created.'); } catch (e) { fail(e); } };
+$('#hCreate').onclick = async () => { const path = $('#hSource').value; if (!path) return toast('Save a valid video brief first.'); try { const r = await api('/api/handoff', { path, tool: $('#hTool').value }); setDoc(r.data, null, r.validation); $('#saveName').value = $('#hName').value; toast('Handoff brief created. executed stays false.'); } catch (e) { fail(e); } };
+$('#rCreate').onclick = async () => { const path = $('#rSource').value; if (!path) return toast('Save a brief first.'); try { const r = await api('/api/review', { path }); setDoc(r.data, null, r.validation); $('#saveName').value = $('#rName').value; toast('Review record created — record a finding for each check.'); } catch (e) { fail(e); } };
+$('#loadMarketExample').onclick = () => openPath('examples/mint-air-market.json');
+$('#marketReport').onclick = async () => { const data = state.doc && state.doc.kind === 'market-intelligence' ? state.doc : state.marketData; try { const r = await api('/api/market-report', { data }); $('#marketOut').innerHTML = md(r.markdown); markDone(1); } catch (e) { fail(e); } };
+$('#loadAdExample').onclick = async () => { try { const r = await api('/api/file?path=' + encodeURIComponent('examples/synthetic-meta-response.json')); $('#adPayload').value = JSON.stringify(r.data, null, 2); $('#adPlatform').value = 'meta'; $('#adAdvertiser').value = '42'; $('#adCountry').value = 'US'; $('#adCompetitor').value = 'Example HVAC'; $('#adObserved').value = new Date().toISOString().slice(0, 10); } catch (e) { fail(e); } };
+$('#adImport').onclick = async () => { let payload; try { payload = JSON.parse($('#adPayload').value); } catch (e) { return fail(new Error('Provider JSON is invalid.')); } try { const meta = $('#adPlatform').value === 'meta'; const r = await api('/api/ads/import', { platform: $('#adPlatform').value, advertiser_id: $('#adAdvertiser').value.trim(), country: meta ? $('#adCountry').value.trim().toUpperCase() : null, competitor: $('#adCompetitor').value, observed_on: $('#adObserved').value, payload }); adopt(r.data, null, r.validation); $('#saveName').value = ($('#adCompetitor').value || 'competitor').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-ads'; toast(`Imported ${r.data.ads.length} ads (local import).`); } catch (e) { fail(e); } };
+$('#adAnalyze').onclick = async () => { try { const a = (await api('/api/ads/analyze', { data: state.snapshot })).analysis; const out = $('#adOut'); out.innerHTML = ''; const dl = el('dl', { class: 'kv' }); for (const [k, v] of [['Ads', a.ad_count], ['Without visible copy', a.ads_without_visible_copy], ['Formats', JSON.stringify(a.formats)], ['CTAs', JSON.stringify(a.ctas)], ['Text cues', JSON.stringify(a.text_cues)], ['Limitations', a.limitations]]) dl.append(el('dt', { text: k }), el('dd', { text: String(v) })); out.append(dl, el('div', { class: 'actions' }, el('button', { class: 'btn ghost small', onclick: () => downloadJSON(a.evidence, 'ad-evidence') }, 'Download evidence rows for a market dataset'))); markDone(1); } catch (e) { fail(e); } };
+
+/* ---------- markdown (headings, paragraphs, bold/italics only) ---------- */
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function inline(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+function md(text) { return text.split(/\n{2,}/).map(block => { const m = block.match(/^(#{1,3})\s+([\s\S]*)$/); return m ? `<h${m[1].length}>${inline(m[2])}</h${m[1].length}>` : `<p>${inline(block).replace(/\n/g, '<br>')}</p>`; }).join(''); }
+
+/* ---------- drop zone ---------- */
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => handleFiles(e.dataTransfer.files));
+$('#browse').onclick = e => { e.preventDefault(); $('#fileInput').click(); }; $('#fileInput').onchange = e => { handleFiles(e.target.files); e.target.value = ''; };
+document.addEventListener('dragover', e => e.preventDefault()); document.addEventListener('drop', e => { e.preventDefault(); if (!drop.contains(e.target)) handleFiles(e.dataTransfer.files); });
+async function handleFiles(files) {
+  for (const f of files) {
+    if (f.name.endsWith('.json') || f.type === 'application/json') {
+      try {
+        const data = JSON.parse(await f.text()); const kind = data && data.kind;
+        if (!kind && data && (Array.isArray(data.results) || Array.isArray(data.ads))) { $('#adPayload').value = JSON.stringify(data, null, 2); go(1); toast('Provider response loaded — fill in advertiser, competitor and date, then import.'); continue; }
+        adopt(data, null, null); $('#saveName').value = stem(f.name); go(STEP_FOR_KIND[kind] ?? 0); toast(`Opened ${f.name} as an unsaved draft.`);
+      } catch (e) { fail(new Error(`${f.name}: ${e.message}`)); }
+    } else if (f.type.startsWith('video/') || f.type.startsWith('audio/')) {
+      const entry = { name: f.name, size: f.size, duration: null }; state.footage.push(entry); renderFootage();
+      const url = URL.createObjectURL(f); const m = document.createElement(f.type.startsWith('video/') ? 'video' : 'audio'); m.preload = 'metadata';
+      m.onloadedmetadata = () => { entry.duration = m.duration; URL.revokeObjectURL(url); renderFootage(); if (state.doc?.kind === 'video') renderFields(); }; m.onerror = () => URL.revokeObjectURL(url); m.src = url;
+      toast(`Inventoried ${f.name} (not uploaded).`);
+    } else toast(`Skipped ${f.name}: only JSON and media files are understood.`);
+  }
+}
+function renderFootage() { const tb = $('#footage tbody'); tb.innerHTML = ''; state.footage.forEach(f => tb.append(el('tr', {}, el('td', { text: f.name }), el('td', { text: f.duration == null ? '…' : f.duration.toFixed(2) + 's' }), el('td', { text: (f.size / 1048576).toFixed(1) + ' MB' })))); if (!state.footage.length) tb.append(el('tr', {}, el('td', { class: 'note', colspan: '3', text: 'No clips inventoried.' }))); }
+
+/* ---------- boot ---------- */
+renderFootage(); renderNav();
+loadStatus().then(loadFiles).catch(e => { $('#status').textContent = 'server unavailable'; fail(e); });
+</script>
+</body>
+</html>
